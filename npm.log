@@ -1,0 +1,17 @@
+npm error code EPERM
+npm error syscall unlink
+npm error path C:\Projects\Claude\Coding\Angular_exploration\frontend\node_modules\@lmdb\lmdb-win32-x64\node.napi.node
+npm error errno -4048
+npm error [Error: EPERM: operation not permitted, unlink 'C:\Projects\Claude\Coding\Angular_exploration\frontend\node_modules\@lmdb\lmdb-win32-x64\node.napi.node'] {
+npm error   errno: -4048,
+npm error   code: 'EPERM',
+npm error   syscall: 'unlink',
+npm error   path: 'C:\\Projects\\Claude\\Coding\\Angular_exploration\\frontend\\node_modules\\@lmdb\\lmdb-win32-x64\\node.napi.node'
+npm error }
+npm error
+npm error The operation was rejected by your operating system.
+npm error It's possible that the file was already in use (by a text editor or antivirus), or that you lack permissions to access it.
+npm error
+npm error If you believe this might be a permissions issue, please double-check the permissions of the file and its containing directories, or try running the command again as root/Administrator.
+npm error A complete log of this run can be found in: C:\Users\ryan\AppData\Local\npm-cache\_logs\2026-12-21T23_14_33_974Z-debug-0.log
+frontend exit 127

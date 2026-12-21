@@ -1,0 +1,29 @@
+# MongoDB as a one-node replica set (change streams need a replica set).
+#   Start: docker compose up -d --wait     Stop: docker compose down     (-v also deletes data)
+# Fixed name, so containers and volumes don't depend on the folder's name.
+name: angular_with_notifications_poc
+
+services:
+  mongo:
+    image: mongo:7.0
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "127.0.0.1:27017:27017" # this machine only: there is no password
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      # Creates the replica set on first run. Healthy once this node is primary.
+      test:
+        - CMD
+        - mongosh
+        - --quiet
+        - --eval
+        - |
+          try { rs.status() } catch { rs.initiate({ _id: "rs0", members: [{ _id: 0, host: "127.0.0.1:27017" }] }) }
+          quit(db.hello().isWritablePrimary ? 0 : 1)
+      interval: 3s
+      timeout: 10s
+      retries: 20
+
+volumes:
+  mongo-data:

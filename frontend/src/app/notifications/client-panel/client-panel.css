@@ -1,0 +1,154 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid #c8ccd4;
+  border-radius: 8px;
+  background: #fff;
+  min-width: 0;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1rem;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.meta {
+  margin: 0.25rem 0 0;
+  color: #4a5160;
+  font-size: 0.85rem;
+}
+
+.badge {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.status {
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  background: #e4e6ea;
+  color: #2b2f36;
+}
+
+.status.connected {
+  background: #d3f2dc;
+  color: #135c2b;
+}
+
+.status.connecting,
+.status.reconnecting {
+  background: #fdf0c8;
+  color: #6b4e00;
+}
+
+.toasts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-height: 1rem;
+}
+
+.toast {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  background: #1f3b73;
+  color: #fff;
+  animation: slide-in 0.2s ease-out;
+}
+
+.toast button {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notifications li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid #eceef1;
+}
+
+.notifications li.read .text {
+  color: #5f6673;
+  text-decoration: line-through;
+}
+
+.notifications time {
+  color: #4a5160;
+  font-size: 0.8rem;
+}
+
+.empty {
+  color: #4a5160;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.log {
+  margin-top: 0.5rem;
+  max-height: 14rem;
+  overflow: auto;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.log li {
+  padding: 0.15rem 0;
+}
+
+.log time {
+  color: #4a5160;
+}
+
+button {
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}

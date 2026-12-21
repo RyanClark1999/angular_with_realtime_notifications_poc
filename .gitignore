@@ -1,0 +1,16 @@
+# Dependencies (recreated by the setup steps in README.md)
+node_modules/
+.venv/
+
+# Python caches
+__pycache__/
+.pytest_cache/
+
+# Local settings and secrets
+.env
+.claude/settings.local.json
+
+# Editors and OS
+.idea/
+.DS_Store
+Thumbs.db

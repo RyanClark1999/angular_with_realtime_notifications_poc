@@ -1,0 +1,54 @@
+<header>
+  <div>
+    <h2>{{ label() }}</h2>
+    <p class="meta">
+      {{ userId() }} via <code>{{ baseUrl() }}</code>
+      @if (store.worker(); as worker) {
+        → held by <strong>{{ worker }}</strong>
+      }
+    </p>
+  </div>
+  <span class="badge" [attr.aria-label]="store.unreadCount() + ' unread'">
+    🔔 {{ store.unreadCount() }}
+  </span>
+</header>
+
+<div class="status-row">
+  <span class="status" [class]="store.status()">{{ store.status() }}</span>
+  <button type="button" (click)="toggleConnection()">
+    {{ connected() ? 'Disconnect' : 'Connect' }}
+  </button>
+</div>
+
+<div class="toasts" aria-live="polite">
+  @for (toast of store.toasts(); track toast.id) {
+    <div class="toast" role="status">
+      <span>New: {{ toast.text }}</span>
+      <button type="button" (click)="store.dismissToast(toast.id)" aria-label="Dismiss">✕</button>
+    </div>
+  }
+</div>
+
+<h3>Notifications</h3>
+<ul class="notifications">
+  @for (n of store.notifications(); track n.id) {
+    <li [class.read]="n.readAt">
+      <span class="text">{{ n.text }}</span>
+      <time [attr.datetime]="n.createdAt">{{ n.createdAt | date: 'HH:mm:ss' }}</time>
+      @if (!n.readAt) {
+        <button type="button" (click)="markRead(n.id)">Mark read</button>
+      }
+    </li>
+  } @empty {
+    <li class="empty">Nothing yet</li>
+  }
+</ul>
+
+<details open>
+  <summary>Raw SSE events</summary>
+  <ol class="log" reversed>
+    @for (entry of store.log(); track entry.id) {
+      <li><time>{{ entry.at | date: 'HH:mm:ss' }}</time> {{ entry.text }}</li>
+    }
+  </ol>
+</details>

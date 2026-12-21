@@ -1,0 +1,28 @@
+<form (submit)="send($event)" novalidate>
+  <h2>Send a notification</h2>
+
+  <label>
+    Text
+    <input type="text" [formField]="sendForm.text" />
+  </label>
+  @if (sendForm.text().touched() && sendForm.text().invalid()) {
+    <p class="error" role="alert">{{ sendForm.text().errors()[0].message }}</p>
+  }
+
+  <fieldset>
+    <legend>To</legend>
+    <label><input type="checkbox" [formField]="sendForm.userA" /> userA</label>
+    <label><input type="checkbox" [formField]="sendForm.userB" /> userB</label>
+  </fieldset>
+
+  <label>
+    Via
+    <select [formField]="sendForm.via">
+      <option value="/w1">worker-1</option>
+      <option value="/w2">worker-2</option>
+    </select>
+  </label>
+
+  <button type="submit" [disabled]="recipients().length === 0">Send</button>
+</form>
+<p class="result" aria-live="polite">{{ result() }}</p>

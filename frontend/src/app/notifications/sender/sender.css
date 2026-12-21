@@ -1,0 +1,67 @@
+:host {
+  display: block;
+  padding: 1rem;
+  border: 1px solid #c8ccd4;
+  border-radius: 8px;
+  background: #fff;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+}
+
+h2 {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+}
+
+fieldset label {
+  flex-direction: row;
+  align-items: center;
+}
+
+fieldset {
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  border: 1px solid #c8ccd4;
+  border-radius: 6px;
+}
+
+input[type='text'] {
+  min-width: 18rem;
+}
+
+input,
+select,
+button {
+  font: inherit;
+  padding: 0.35rem 0.5rem;
+}
+
+button {
+  cursor: pointer;
+}
+
+.error {
+  flex-basis: 100%;
+  margin: 0;
+  color: #a1161f;
+}
+
+.result {
+  margin: 0.75rem 0 0;
+  color: #4a5160;
+  min-height: 1.2em;
+}

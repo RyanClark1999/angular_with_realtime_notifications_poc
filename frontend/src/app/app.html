@@ -1,0 +1,14 @@
+<main>
+  <h1>Notifications across workers</h1>
+  <p class="intro">
+    Each panel acts as a separate browser with its own JWT and SSE connection.
+  </p>
+
+  <app-sender />
+
+  <div class="panels">
+    <app-client-panel label="userA's laptop" userId="userA" baseUrl="/w1" />
+    <app-client-panel label="userA's phone" userId="userA" baseUrl="/w2" />
+    <app-client-panel label="userB's laptop" userId="userB" baseUrl="/w2" />
+  </div>
+</main>
